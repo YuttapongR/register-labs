@@ -21,7 +21,13 @@ jobs:
         run: |
           docker compose up -d --wait
           docker compose ps
-
+          
+          echo "ยังไม่ได้สั่งให้เว็บยืนขึ้น (นี่คือ TODO ข้อ 3)"
+          # TODO (3) ชั่วโมงที่ 9 ขั้นที่ 5: ลบบรรทัด echo ข้างบน แล้วใส่ 2 บรรทัดนี้
+          #     docker compose up -d --wait
+          #     docker compose ps
+          # เครื่องเช่าเกิดใหม่ทุกรอบและว่างเปล่า เว็บที่เราจะทดสอบไม่ได้ยืนอยู่เอง
+          # --wait = รอจนทั้งเว็บและฐานข้อมูลขึ้นเป็น healthy ก่อนไปขั้นต่อไป
 
       - name: ติดตั้ง Python
         uses: actions/setup-python@v5
@@ -33,14 +39,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           playwright install --with-deps chromium
-
+          
+          # TODO (4) ชั่วโมงที่ 9 ขั้นที่ 6: เติมคำสั่งลงเบราว์เซอร์ให้ playwright
+          #          ใบลงมือ ชม.9 ขั้นที่ 6 มีคำสั่งเต็มให้ก๊อป
 
       - name: รันชุดเทสต์
         env:
           BASE_URL: http://localhost:8080/
-        run: |
-          run: pytest
-          # TODO (5) ชั่วโมงที่ 9 ขั้นที่ 7: ลบบรรทัด echo ข้างบน แล้วใส่คำสั่ง pytest
+        run: pytest
 
       - name: เทสต์ fail แล้วดู log ของเว็บด้วย ไม่ใช่ดูแค่ log ของเทสต์
         if: failure()
